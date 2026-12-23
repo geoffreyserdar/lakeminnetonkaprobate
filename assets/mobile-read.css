@@ -1,0 +1,57 @@
+/* mobile-read.css: phone readability for lakeminnetonkaprobate.com (MC-177, Geoffrey 2026-12-23). */
+
+/* Text links that fell back to browser blue (e.g. Related guides on /checklist/) use the site gold. */
+:where(p, li, td, dd, summary, blockquote, figcaption, small, label) > :where(a:link, a:visited):where(:not([class])),
+:where(p, li, td, dd) > :where(span, b, strong, em, i) > :where(a:link, a:visited):where(:not([class])) {
+  color: #6b5722;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(107, 87, 34, 0.45);
+}
+
+/* Plain disclosure triangles become a slim chevron that turns when opened. */
+summary.gs-chev {
+  list-style: none;
+  position: relative;
+  padding-left: 1.15em;
+}
+summary.gs-chev::-webkit-details-marker { display: none; }
+summary.gs-chev::marker { content: ""; }
+summary.gs-chev::before {
+  content: "";
+  position: absolute;
+  left: 0.1em;
+  top: 0.42em;
+  width: 0.45em;
+  height: 0.45em;
+  border-right: 1.5px solid #7A5F20;
+  border-bottom: 1.5px solid #7A5F20;
+  transform: rotate(-45deg);
+  transform-origin: 60% 60%;
+  transition: transform 0.18s ease;
+  pointer-events: none;
+}
+details[open] > summary.gs-chev::before { transform: rotate(45deg); }
+
+/* Reading text on phones: at least 16px. */
+@media (max-width: 600px) {
+  .path p, .mistake p { font-size: 16px; }
+  .hero-sub, .hero-quote { font-size: 16px; }
+  .step-list p { font-size: 16px; }
+  .form-lede { font-size: 16px; }
+  main p, main li p, .section-wrap p, .section-wrap-wide p { font-size: max(16px, 1em); }
+  .faq details p { font-size: 16px; }
+  .faq summary { font-size: 16.5px; }
+}
+
+/* MC-177 follow-up: card text, form intro and the attorney note kept at 14-15.5px; 16px floor on phones. */
+@media (max-width: 600px) {
+  .card p,
+  .lead-panel .form-lede,
+  .video-section .section-wrap-wide > p,
+  aside.gs-person p,
+  aside.gs-person div p {
+    font-size: 16px !important;
+  }
+}

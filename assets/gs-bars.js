@@ -44,3 +44,6 @@
   var sb=document.querySelector('nav.sv-bar');
   if(sb)sb.addEventListener('click',function(e){var a=e.target.closest('a');if(a)ev('bottom_bar_click',(a.textContent||'').trim())});
 })();
+
+/* MC-177 (Geoffrey, 2026-12-23): FAQ questions that still show the browser's plain triangle get a slim chevron (styles in mobile-read.css). */
+(function(){try{document.querySelectorAll('summary').forEach(function(s){var cs=getComputedStyle(s);if(cs.display!=='list-item')return;var b=getComputedStyle(s,'::before').content,a=getComputedStyle(s,'::after').content;if((b&&b!=='none'&&b!=='normal')||(a&&a!=='none'&&a!=='normal'))return;s.classList.add('gs-chev');});}catch(e){}})();
