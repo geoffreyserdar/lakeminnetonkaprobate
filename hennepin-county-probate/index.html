@@ -699,6 +699,17 @@ table.compare tr:nth-child(even) td { background: var(--cream); }
   }
   .sv-bar a.sv-main { background: #C9A84C; color: #1C2B3A; border-color: transparent; }
 }
+
+/* Portrait strip and local photos */
+.gs-person{display:flex;gap:16px;align-items:center;margin:0 0 26px;padding:14px 16px;background:var(--cream);border:1px solid var(--rule);border-radius:8px}
+.gs-person img{width:88px;height:88px;flex:0 0 88px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid var(--gold)}
+.gs-person div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.gs-person strong{font-family:'Playfair Display',Georgia,serif;font-size:21px;font-weight:700;color:var(--ink);line-height:1.15}
+.gs-person span{font-size:14px;color:var(--slate);line-height:1.45}
+.gs-person a{font-weight:600}
+.local-photo{margin:28px 0 6px}
+.local-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
+@media (max-width:420px){.gs-person{align-items:flex-start}.gs-person img{width:72px;height:72px;flex-basis:72px}}
 </style>
 </head>
 <body>
@@ -737,6 +748,16 @@ table.compare tr:nth-child(even) td { background: var(--cream); }
 </section>
 
 <main class="wrap">
+  <aside class="gs-person" aria-label="About Geoffrey Serdar">
+    <img src="/img/geoffrey-serdar.webp" alt="Geoffrey Serdar, Realtor with Serdar+Partners at Compass" width="96" height="96" loading="lazy" decoding="async">
+    <div>
+      <strong>Geoffrey Serdar</strong>
+      <span>Serdar+Partners at Compass · Excelsior, near Minnewashta Park</span>
+      <span>15 years · 370+ families served</span>
+      <span>Call or text <a href="tel:+19522583100">952-258-3100</a>. Geoffrey answers his own phone.</span>
+    </div>
+  </aside>
+
   <aside class="notice-box" aria-labelledby="notice-heading">
     <h2 id="notice-heading">General property information, not legal advice</h2>
     <p>Geoffrey Serdar is a licensed Minnesota Realtor, not an attorney or CPA. Court filings, Letters Testamentary, and estate distributions belong to your probate attorney. This page covers the practical property-side decisions for Hennepin County homes.</p>
@@ -770,6 +791,10 @@ table.compare tr:nth-child(even) td { background: var(--cream); }
     </article>
   </div>
 
+  <figure class="local-photo">
+    <img src="/img/local-home-chaska.webp" alt="A classic older home on a tree-lined street in Chaska, Minnesota" width="800" height="600" loading="lazy" decoding="async">
+  </figure>
+
   <h2>Practical steps for out-of-state or busy executors</h2>
   <ul class="clean-list">
     <li><strong>Secure the house and notify the insurer:</strong> Let the homeowners insurance company know the home is vacant, keep the heat on in winter, and keep a simple written list of everyone who holds a key.</li>
@@ -777,6 +802,10 @@ table.compare tr:nth-child(even) td { background: var(--cream); }
     <li><strong>Photograph rooms before items leave:</strong> Before family members sort belongings or an estate sale begins, simple room-by-room photos help prevent misunderstandings and support whatever inventory your attorney requests.</li>
     <li><strong>Compare all paths side by side:</strong> You do not have to guess between an as-is MLS sale, light prep, a direct cash offer, or keeping the home. We put the real numbers on one page so the whole family can decide calmly.</li>
   </ul>
+
+  <figure class="local-photo">
+    <img src="/img/local-homes-cottagewood.webp" alt="Older homes on a quiet neighborhood street in Cottagewood on Lake Minnetonka" width="1020" height="679" loading="lazy" decoding="async">
+  </figure>
 
   <h2>Working alongside your Hennepin County estate attorney</h2>
   <p class="body-copy">Your attorney directs the legal sequence: informal or formal probate, appointment of the personal representative, court confirmation if required, and title clearance. We stay in our lane on the property side: honest valuation, local vendor coordination, clean preparation, and clear communication with every party so the sale closes smoothly when the estate is ready.</p>

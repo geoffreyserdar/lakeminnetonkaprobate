@@ -699,6 +699,17 @@ table.compare tr:nth-child(even) td { background: var(--cream); }
   }
   .sv-bar a.sv-main { background: #C9A84C; color: #1C2B3A; border-color: transparent; }
 }
+
+/* Portrait strip and local photos */
+.gs-person{display:flex;gap:16px;align-items:center;margin:0 0 26px;padding:14px 16px;background:var(--cream);border:1px solid var(--rule);border-radius:8px}
+.gs-person img{width:88px;height:88px;flex:0 0 88px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid var(--gold)}
+.gs-person div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.gs-person strong{font-family:'Playfair Display',Georgia,serif;font-size:21px;font-weight:700;color:var(--ink);line-height:1.15}
+.gs-person span{font-size:14px;color:var(--slate);line-height:1.45}
+.gs-person a{font-weight:600}
+.local-photo{margin:28px 0 6px}
+.local-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
+@media (max-width:420px){.gs-person{align-items:flex-start}.gs-person img{width:72px;height:72px;flex-basis:72px}}
 </style>
 </head>
 <body>
@@ -737,6 +748,16 @@ table.compare tr:nth-child(even) td { background: var(--cream); }
 </section>
 
 <main class="wrap">
+  <aside class="gs-person" aria-label="About Geoffrey Serdar">
+    <img src="/img/geoffrey-serdar.webp" alt="Geoffrey Serdar, Realtor with Serdar+Partners at Compass" width="96" height="96" loading="lazy" decoding="async">
+    <div>
+      <strong>Geoffrey Serdar</strong>
+      <span>Serdar+Partners at Compass · Excelsior, near Minnewashta Park</span>
+      <span>15 years · 370+ families served</span>
+      <span>Call or text <a href="tel:+19522583100">952-258-3100</a>. Geoffrey answers his own phone.</span>
+    </div>
+  </aside>
+
   <aside class="notice-box" aria-labelledby="notice-heading">
     <h2 id="notice-heading">Real estate math, not legal or tax advice</h2>
     <p>Decisions about inherited property often touch stepped-up tax basis, estate equalization, and homestead classification. Geoffrey provides the local real estate and rental math; your estate attorney and CPA advise on the legal and tax implications.</p>
@@ -773,6 +794,10 @@ table.compare tr:nth-child(even) td { background: var(--cream); }
     </article>
   </div>
 
+  <figure class="local-photo">
+    <img src="/img/local-home-chaska.webp" alt="A classic older home on a tree-lined street in Chaska, Minnesota" width="800" height="600" loading="lazy" decoding="async">
+  </figure>
+
   <h2>Questions that bring clarity quickly</h2>
   <ul class="clean-list">
     <li><strong>What does the house actually cost to hold for 12 months?</strong> Add property taxes, insurance, utilities, lawn/snow, and a realistic maintenance reserve, then divide by who is paying.</li>
@@ -780,6 +805,10 @@ table.compare tr:nth-child(even) td { background: var(--cream); }
     <li><strong>What would the estate net if we sold as-is vs. after light prep?</strong> Seeing the real sale numbers next to the hold/rent numbers lets the family compare apples to apples.</li>
     <li><strong>Do we need a CPA’s input on stepped-up basis?</strong> Many inherited homes receive a stepped-up tax basis as of date of death, which can affect the tax picture if you sell soon versus hold for years. Ask your CPA before deciding.</li>
   </ul>
+
+  <figure class="local-photo">
+    <img src="/img/local-homes-cottagewood.webp" alt="Older homes on a quiet neighborhood street in Cottagewood on Lake Minnetonka" width="1020" height="679" loading="lazy" decoding="async">
+  </figure>
 
   <h2>How I can help, even if you never sell</h2>
   <p class="body-copy">My job is honest local math and steady property-side guidance, not pushing a listing. If keeping or leasing the home serves your family better, I will tell you plainly, and I am glad to share local contractor, handyman, or property-management referrals so you are not figuring it out alone. You can also explore our interactive <a href="https://geoffreyserdar.com/keep-or-sell/">Keep or Sell worksheet</a> on geoffreyserdar.com or review the <a href="/checklist/">7-step probate property checklist</a>.</p>
@@ -855,6 +884,7 @@ table.compare tr:nth-child(even) td { background: var(--cream); }
         <a href="/sell-inherited-house-as-is/">Sell an inherited house as-is</a>
         <a href="/carver-county-probate/">Carver County probate guide</a>
         <a href="/hennepin-county-probate/">Hennepin County probate guide</a>
+        <a href="https://geoffreyserdar.com/downsizing-minnesota/">Downsizing in Minnesota</a>
     </div>
     <h3 class="town-guides-heading" style="font-size:19px;margin:22px 0 0;">Carver County town guides</h3>
     <div class="related-links">
