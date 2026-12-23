@@ -532,7 +532,8 @@ body {
   text-transform: uppercase;
   color: var(--slate);
 }
-.form-row input {
+.form-row input,
+.form-row textarea {
   width: 100%;
   padding: 14px 16px;
   font-size: 16px;
@@ -545,8 +546,11 @@ body {
   border-radius: 0;
   -webkit-appearance: none;
 }
-.form-row input:focus { border-color: var(--accent); }
-.form-row input.error { border-color: #c0392b; }
+.form-row textarea { resize: vertical; min-height: 88px; line-height: 1.5; }
+.form-row input:focus,
+.form-row textarea:focus { border-color: var(--accent); }
+.form-row input.error,
+.form-row textarea.error { border-color: #c0392b; }
 .form-inline-error { font-size: 12px; color: #c0392b; margin-top: 4px; display: none; }
 .form-submit {
   width: 100%;
@@ -854,27 +858,35 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
     <p>Most families who call aren't looking for a quick sale. They're looking for peace and order.</p>
     <p class="form-italic">"The next step is simply to start a conversation, and we'll take it from there."</p>
     <div class="form-card">
-      <div id="probate-form-wrap">
+      <form id="probate-form-wrap" novalidate>
         <div class="form-row">
           <label for="p-name">Your name</label>
-          <input type="text" id="p-name" name="name" placeholder="Full name" autocomplete="name" />
+          <input type="text" id="p-name" name="name" placeholder="Full name" autocomplete="name" required />
           <span class="form-inline-error" id="name-error">Please enter your name.</span>
         </div>
         <div class="form-row">
-          <label for="p-phone">Best number to reach you</label>
-          <input type="tel" id="p-phone" name="phone" placeholder="Your best number" autocomplete="tel" inputmode="numeric" aria-describedby="phone-error" aria-invalid="false" />
-          <span class="form-inline-error" id="phone-error" role="alert" aria-live="polite">That number doesn't look right. Please enter a real 10 digit phone number so we can reach you.</span>
+          <label for="p-phone">Phone number (or leave email below)</label>
+          <input type="tel" id="p-phone" name="phone" placeholder="(952) 555-0199" autocomplete="tel" inputmode="numeric" aria-describedby="phone-error" aria-invalid="false" />
+          <span class="form-inline-error" id="phone-error" role="alert" aria-live="polite">Please enter a 10-digit phone number or a valid email address so I can reply.</span>
+        </div>
+        <div class="form-row">
+          <label for="p-email">Email (optional, if you prefer a quiet reply)</label>
+          <input type="email" id="p-email" name="email" placeholder="you@example.com" autocomplete="email" />
+        </div>
+        <div class="form-row">
+          <label for="p-note">City, timing, or question (optional)</label>
+          <textarea id="p-note" name="message" rows="3" placeholder="Tell me as much or as little as you want. Everything stays confidential."></textarea>
           <div aria-hidden="true" style="position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden;">
             <label for="lmp_hp">Leave blank</label>
             <input id="lmp_hp" name="lmp_hp" type="text" tabindex="-1" autocomplete="off" value="" />
           </div>
         </div>
-        <button class="form-submit" id="probate-submit" type="button">Send my number to Geoffrey</button>
-        <p class="form-consent">By submitting this form, you agree that Serdar+Partners at Compass may contact you by phone call and/or text message regarding your inquiry. Consent is not a condition of any purchase. Message &amp; data rates may apply. Reply STOP to opt out. <a href="/privacy">Privacy Policy</a>.</p>
-      </div>
+        <button class="form-submit" id="probate-submit" type="submit">Send confidential message to Geoffrey</button>
+        <p class="form-consent">Confidential and no pressure. By submitting this form, you agree that Serdar+Partners at Compass may contact you by phone, text, or email regarding your inquiry. Consent is not a condition of any purchase. Message &amp; data rates may apply. Reply STOP to opt out. <a href="/privacy">Privacy Policy</a>.</p>
+      </form>
       <div class="form-success" id="probate-success">
         <h3>Got it.</h3>
-        <p>I'll call you back personally, at your pace, not mine.</p>
+        <p>I'll reply personally, at your pace, not mine.</p>
       </div>
     </div>
   </div>
@@ -962,8 +974,9 @@ phoneInput.addEventListener('blur', function() {
 const LEAD_ALERT_URL    = 'https://lead-alert-4343.twil.io/lead-alert';
 const FORM_ID           = 'mpqerwwk';
 
-document.getElementById('probate-submit').addEventListener('click', async function() {
-  const btn      = this;
+document.getElementById('probate-form-wrap').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn      = document.getElementById('probate-submit');
   const hp       = document.getElementById('lmp_hp');
   if (hp && hp.value.trim()) {
     document.getElementById('probate-form-wrap').style.display = 'none';
@@ -972,7 +985,10 @@ document.getElementById('probate-submit').addEventListener('click', async functi
   }
   const nameVal  = document.getElementById('p-name').value.trim();
   const phoneVal = document.getElementById('p-phone').value.trim();
+  const emailVal = (document.getElementById('p-email') ? document.getElementById('p-email').value.trim() : '');
+  const noteVal  = (document.getElementById('p-note') ? document.getElementById('p-note').value.trim() : '');
   const nameErr  = document.getElementById('name-error');
+  const emailOk  = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
   let valid = true;
 
   nameErr.style.display = 'none';
@@ -984,14 +1000,16 @@ document.getElementById('probate-submit').addEventListener('click', async functi
     document.getElementById('p-name').classList.add('error');
     valid = false;
   }
-  if (!phoneVal || !isValidPhone(phoneVal)) {
+  if (phoneVal) {
+    if (!isValidPhone(phoneVal)) { setPhoneError(true); valid = false; }
+  } else if (!emailOk) {
     setPhoneError(true);
     valid = false;
   }
   if (!valid) return;
 
   btn.disabled = true;
-  btn.textContent = 'Sending…';
+  btn.textContent = 'Sending...';
 
   const utmParams = new URLSearchParams(window.location.search);
 
@@ -1000,8 +1018,9 @@ document.getElementById('probate-submit').addEventListener('click', async functi
       method: 'POST',
       headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        name: nameVal, phone: phoneVal,
+        name: nameVal, phone: phoneVal, email: emailVal, message: noteVal,
         formType: 'probate-lead', local: 'Probate', intent: 'Probate',
+        page: window.location.href,
         utm_source:   utmParams.get('utm_source')   || 'direct',
         utm_medium:   utmParams.get('utm_medium')   || 'none',
         utm_campaign: utmParams.get('utm_campaign') || 'direct',
@@ -1015,7 +1034,7 @@ document.getElementById('probate-submit').addEventListener('click', async functi
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        name: nameVal, phone: phoneVal, interest: 'Probate lead',
+        name: nameVal, phone: phoneVal || emailVal, interest: 'Probate lead' + (noteVal ? ': ' + noteVal.slice(0, 140) : ''),
         site: window.location.hostname + window.location.pathname,
         utm_source:   utmParams.get('utm_source')   || 'direct',
         utm_medium:   utmParams.get('utm_medium')   || 'none',
@@ -1047,7 +1066,7 @@ document.getElementById('probate-submit').addEventListener('click', async functi
     if (typeof gtag === 'function') gtag('event', 'form_start', { first_field: gaId });
   }
   // Oct 6 2026: the inputs are p-name / p-phone (GA last_field stays name / phone).
-  [['p-name', 'name'], ['p-phone', 'phone']].forEach(function (pair) {
+  [['p-name', 'name'], ['p-phone', 'phone'], ['p-email', 'email'], ['p-note', 'note']].forEach(function (pair) {
     var el = document.getElementById(pair[0]);
     if (!el) return;
     el.addEventListener('focus', function () { touchField(pair[1]); });
