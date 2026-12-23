@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The House, What to Handle Before Anything Is Decided | Lake Minnetonka Probate</title>
@@ -196,6 +199,7 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-250YS9FRRM');
+  gtag('config', 'AW-17849235035');
 </script>
 <style id="sv-css">
 h1.hero-title{margin-top:0;line-height:inherit}
@@ -233,6 +237,8 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="The House, What to Handle First checklist" />
 <meta name="twitter:image" content="https://lakeminnetonkaprobate.com/assets/og/lmp-checklist-og.jpg" />
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zxjq9roy7p");</script>
+<script src="https://www.compass.com/cxlp/a.min.js" id="cxlp-ajs" data-client-id="dh30gl6zq3rg" async></script>
 </head>
 <body>
 <!-- GS:TOPBAR -->
@@ -329,25 +335,27 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
   <hr class="hr-thin">
 
   
-<div class="no-print" id="cb-wrap" style="margin:28px 0 10px; padding:20px; border:1px solid #ddd; border-radius:10px; background:#faf8f3;">
-  <p style="margin:0 0 4px; font-weight:700;">If it would help to talk any of this through</p>
-  <p style="margin:0 0 14px; color:#555;">Leave your name and a number and Geoffrey will call you. No obligation, and nothing here is required to use this checklist.</p>
-  <div style="display:flex; flex-wrap:wrap; gap:10px;">
-    <input id="cb-name" placeholder="Your name" style="flex:1 1 180px; padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:16px;">
-    <input id="cb-phone" placeholder="Phone" inputmode="tel" aria-describedby="cb-err" aria-invalid="false" style="flex:1 1 150px; padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:16px;">
-    <button id="cb-submit" class="btn solid" style="flex:0 0 auto; cursor:pointer;">Request a call</button>
+<form class="no-print" id="cb-wrap" novalidate style="margin:28px 0 10px; padding:22px; border:1px solid #d5cfc2; border-radius:10px; background:#faf8f3;">
+  <p style="margin:0 0 4px; font-weight:700; font-size:17px; color:#1c2530;">If it would help to talk any of this through</p>
+  <p style="margin:0 0 14px; color:#4b5563; font-size:14.5px;">Leave your name and a phone number or email, and Geoffrey will reach out personally. Confidential, no obligation, and nothing here is required to use this checklist.</p>
+  <input type="hidden" name="formType" value="checklist-callback">
+  <input type="hidden" name="source" value="lmp-checklist">
+  <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+    <input id="cb-name" name="name" placeholder="Your name" autocomplete="name" required style="flex:1 1 180px; padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:16px;">
+    <input id="cb-phone" name="phone" type="tel" placeholder="Phone (or leave email)" inputmode="tel" autocomplete="tel" aria-describedby="cb-err" aria-invalid="false" style="flex:1 1 160px; padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:16px;">
+    <input id="cb-email" name="email" type="email" placeholder="Email (optional)" autocomplete="email" style="flex:1 1 180px; padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:16px;">
   </div>
-  <div aria-hidden="true" style="position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden;">
-    <label for="lmp_hp">Leave blank</label>
-    <input id="lmp_hp" name="lmp_hp" type="text" tabindex="-1" autocomplete="off" value="">
+  <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+    <input id="cb-note" name="note" placeholder="City or quick note (optional)" style="flex:1 1 240px; padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:16px;">
+    <button type="submit" id="cb-submit" class="btn solid" style="flex:0 0 auto; cursor:pointer;">Send to Geoffrey</button>
   </div>
-  <p id="cb-err" role="alert" aria-live="polite" style="display:none; color:#a33; margin:8px 0 0; font-size:14px;">That number doesn't look right. Please enter a real 10 digit phone number so we can reach you.</p>
-</div>
+  <p id="cb-err" role="alert" style="display:none; color:#b02a2a; font-size:13.5px; margin:8px 0 0;"></p>
+</form>
 <div class="no-print" id="cb-success" style="display:none; margin:28px 0 10px; padding:20px; border:1px solid #cfe3cf; border-radius:10px; background:#f2f8f2;">
   <p style="margin:0; font-weight:700;">Thank you, Geoffrey will call you.</p>
   <p style="margin:6px 0 0; color:#555;">Usually the same day. No paperwork, no obligation.</p>
 </div>
-<script src="/assets/phone-check.js?v=20261124"></script>
+<script src="/assets/phone-check.js?v=20261124" defer></script>
 <script>
 (function(){
   var PHONE_MSG="That number doesn't look right. Please enter a real 10 digit phone number so we can reach you.";
@@ -442,5 +450,6 @@ body{padding-top:calc(52px + env(safe-area-inset-top))}
 </script>
 <nav class="sv-bar" aria-label="Quick contact"><a class="sv-main" href="https://lakeminnetonkaprobate.com/#get-in-touch">Ask a question</a><a href="sms:+19522583100">Text Geoffrey</a></nav>
 <script src="/assets/gs-bars.js?v=20261026" defer data-mode="care"></script>
+<script src="/assets/site-track.js" defer></script>
 </body>
 </html>

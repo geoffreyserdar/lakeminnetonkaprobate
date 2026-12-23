@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Minnesota Probate Home-Sale Timeline (Plain Guide) | Lake Minnetonka Probate</title>
@@ -41,6 +44,13 @@
 {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://lakeminnetonkaprobate.com/#website",
+      "url": "https://lakeminnetonkaprobate.com/",
+      "name": "Lake Minnetonka Probate",
+      "publisher": { "@id": "https://geoffreyserdar.com/#agent" }
+    },
     {
       "@type": "Service",
       "@id": "https://lakeminnetonkaprobate.com/#service",
@@ -145,7 +155,7 @@
       "name": "Minnesota Probate Home-Sale Timeline (Plain Guide)",
       "description": "Plain-English Minnesota probate home-sale timeline: informal vs. formal probate, Letters Testamentary, when you can list vs. close, and protecting the home while you wait.",
       "isPartOf": {
-        "@id": "https://lakeminnetonkaprobate.com/#service"
+        "@id": "https://lakeminnetonkaprobate.com/#website"
       },
       "author": {
         "@id": "https://geoffreyserdar.com/#agent"
@@ -268,7 +278,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap"></noscript>
 
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -766,6 +777,7 @@ table.compare tr:nth-child(even) td { background: var(--cream); }
 .local-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
 @media (max-width:420px){.gs-person{align-items:flex-start}.gs-person img{width:72px;height:72px;flex-basis:72px}}
 </style>
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zxjq9roy7p");</script>
 </head>
 <body>
 <!-- GS:TOPBAR -->
@@ -804,18 +816,15 @@ table.compare tr:nth-child(even) td { background: var(--cream); }
 
 <main class="wrap">
   <aside class="gs-person" aria-label="About Geoffrey Serdar">
-    <img src="/img/geoffrey-serdar.webp" alt="Geoffrey Serdar, Realtor with Serdar+Partners at Compass" width="96" height="96" loading="lazy" decoding="async">
+    <img src="/img/geoffrey-serdar.webp" alt="Geoffrey Serdar, Realtor with Serdar+Partners at Compass" width="96" height="96" decoding="async">
     <div>
       <strong>Geoffrey Serdar</strong>
       <span>Serdar+Partners at Compass · Excelsior, near Minnewashta Park</span>
       <span>15 years · 370+ families served</span>
       <span>Call or text <a href="tel:+19522583100">952-258-3100</a>. Geoffrey answers his own phone.</span>
+    
+      <p style="margin-top:8px;font-size:14px;color:var(--slate);">I am a licensed Minnesota Realtor, not an attorney, and this is not legal advice. Please confirm everything with your attorney and title company. If you do not have one or do not know where to start, I can connect you with a few I trust from 15 years of connections.</p>
     </div>
-  </aside>
-
-  <aside class="notice-box" aria-labelledby="notice-heading">
-    <h2 id="notice-heading">General timeline overview, not legal advice</h2>
-    <p>Every estate is different, and court schedules vary between Carver County, Hennepin County, and other Minnesota districts. Geoffrey Serdar is a Realtor, not an attorney. Always confirm filing type, authority to sign, and closing requirements with the estate’s probate attorney.</p>
   </aside>
 
   <h2>Informal or formal probate: what it means for selling the house</h2>
@@ -833,7 +842,7 @@ table.compare tr:nth-child(even) td { background: var(--cream); }
   </div>
 
   <figure class="local-photo">
-    <img src="/img/upper-lake-birch-bluff-homes.webp" alt="Lakeside homes and lawns in fall color at Birch Bluff on the Upper Lake, Lake Minnetonka" width="1080" height="720" loading="lazy" decoding="async">
+    <img fetchpriority="high" src="/img/upper-lake-birch-bluff-homes.webp" alt="Lakeside homes and lawns in fall color at Birch Bluff on the Upper Lake, Lake Minnetonka" width="1080" height="720" decoding="async">
   </figure>
 
   <h2>What happens step by step, from the first week to closing</h2>
@@ -989,7 +998,7 @@ table.compare tr:nth-child(even) td { background: var(--cream); }
   </div>
 </footer>
 
-<script src="/assets/phone-check.js?v=20261124"></script>
+<script src="/assets/phone-check.js?v=20261124" defer></script>
 <script>
 (function () {
   var RAZIEL_CONFIG = {
@@ -1183,5 +1192,6 @@ table.compare tr:nth-child(even) td { background: var(--cream); }
 </script>
 <nav class="sv-bar" aria-label="Quick contact"><a class="sv-main" href="#probate-form">Ask about timing</a><a href="sms:+19522583100">Text Geoffrey</a></nav>
 <script src="/assets/gs-bars.js?v=20261026" defer data-mode="care"></script>
+<script src="/assets/site-track.js" defer></script>
 </body>
 </html>
